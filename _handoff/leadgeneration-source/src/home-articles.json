@@ -1,5 +1,12 @@
 [
  {
+  "slug": "kakuyu-cel-kampanii-vybrat-meta",
+  "category": "РЕКЛАМА · ЦЕЛИ КАМПАНИЙ",
+  "title": "Какую цель кампании выбрать в Meta, чтобы приходили заявки",
+  "summary": "Из шести целей Meta для заявок подходит «Лиды», иногда «Продажи». Разбираю, кого ищет алгоритм при каждой цели, куда вести человека и как выбрать за 3 вопроса.",
+  "cover": "/images/articles/kakuyu-cel-kampanii-vybrat-meta.jpg"
+ },
+ {
   "slug": "meta-ads-spravochnik",
   "category": "META ADS · СПРАВОЧНИК",
   "title": "Справочник Meta Ads: ответы на частые проблемы с рекламой",
@@ -33,12 +40,5 @@
   "title": "Объявление отклонено модерацией Meta: как исправить",
   "summary": "Meta отклонила рекламу в Instagram или Facebook? Где увидеть причину, как переписать текст и картинку и когда просить повторную проверку.",
   "cover": "/images/articles/obyavlenie-otkloneno-meta.jpg"
- },
- {
-  "slug": "crm-dlya-otdela-prodazh",
-  "category": "ПРОЦЕССЫ · CRM",
-  "title": "CRM для отдела продаж в Ташкенте: как выбрать и внедрить",
-  "summary": "CRM выбирают под процесс продаж, а не по списку функций. Как выбрать между Bitrix24 и amoCRM, что настроить первым и почему CRM не приживается.",
-  "cover": "/images/articles/crm-dlya-otdela-prodazh.jpg"
  }
 ]
