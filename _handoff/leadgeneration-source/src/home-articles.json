@@ -1,5 +1,12 @@
 [
  {
+  "slug": "oformlenie-instagram-pered-targetom",
+  "category": "РЕКЛАМА · ПРОФИЛЬ INSTAGRAM",
+  "title": "Нужно ли оформлять Instagram перед запуском таргета",
+  "summary": "Идеальная лента для таргета не нужна. Нужен минимум: понятное описание, контакты, 6–9 постов о товаре или услуге, цены или «от» и быстрый ответ в сообщениях.",
+  "cover": "/images/articles/oformlenie-instagram-pered-targetom.jpg"
+ },
+ {
   "slug": "nuzhen-li-sajt-biznesu",
   "category": "РЕКЛАМА · САЙТ ИЛИ СОЦСЕТИ",
   "title": "Нужен ли бизнесу сайт, если есть Instagram и Telegram",
@@ -33,12 +40,5 @@
   "title": "Недозвон по заявке из лид-формы: почему не берут трубку",
   "summary": "Человек оставил заявку в форме Instagram и не берёт трубку. Разбираю 5 причин недозвона и порядок связи на 48 часов, который возвращает часть заявок.",
   "cover": "/images/articles/nedozvon-po-zayavke-lid-forma.jpg"
- },
- {
-  "slug": "oplata-targetologa-za-rezultat",
-  "category": "РЕКЛАМА · ПОДРЯДЧИК",
-  "title": "Оплата таргетолога за результат: что должен обеспечить бизнес",
-  "summary": "Оплата за лид, процент от продаж или фикс с бонусом: как работает каждая модель, что бизнес должен дать таргетологу и о чём договориться до старта.",
-  "cover": "/images/articles/oplata-targetologa-za-rezultat.jpg"
  }
 ]
