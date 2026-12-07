@@ -1,5 +1,19 @@
 [
  {
+  "slug": "ezhednevnaya-proverka-reklamy",
+  "category": "РЕКЛАМА · КОНТРОЛЬ",
+  "title": "Как проверять рекламу каждый день: 5 минут утром",
+  "summary": "Три вопроса каждое утро: реклама идёт, заявки пришли, заявки живые. Где смотреть, что считать нормой и что делать, если ответ «нет».",
+  "cover": "/images/articles/ezhednevnaya-proverka-reklamy.jpg"
+ },
+ {
+  "slug": "limit-zatrat-akkaunta-meta",
+  "category": "РЕКЛАМА · ОПЛАТА",
+  "title": "Лимит затрат аккаунта Meta: почему реклама остановилась",
+  "summary": "Все объявления встали разом, а долга нет? Скорее всего, сработал лимит затрат аккаунта. Как его найти, сбросить, поднять или снять за 15 минут.",
+  "cover": "/images/articles/limit-zatrat-akkaunta-meta.jpg"
+ },
+ {
   "slug": "oformlenie-instagram-pered-targetom",
   "category": "РЕКЛАМА · ПРОФИЛЬ INSTAGRAM",
   "title": "Нужно ли оформлять Instagram перед запуском таргета",
@@ -26,19 +40,5 @@
   "title": "Справочник Meta Ads: ответы на частые проблемы с рекламой",
   "summary": "Ответы на частые вопросы о рекламе в Instagram и Facebook: блокировки, оплата из Узбекистана, отклонённые объявления, доступы и заявки. Собрано по темам.",
   "cover": "/images/articles/meta-ads-spravochnik.jpg"
- },
- {
-  "slug": "reklamnyj-kabinet-u-podryadchika",
-  "category": "РЕКЛАМА · ДОСТУПЫ",
-  "title": "Рекламный кабинет оформлен на подрядчика: как вернуть доступ",
-  "summary": "Реклама, страница или аналитика оформлены на таргетолога или агентство. Разбираю, что можно забрать, что нельзя и как перейти на свой кабинет без потери заявок.",
-  "cover": "/images/articles/reklamnyj-kabinet-u-podryadchika.jpg"
- },
- {
-  "slug": "nedozvon-po-zayavke-lid-forma",
-  "category": "ПРОДАЖИ · ЗАЯВКИ",
-  "title": "Недозвон по заявке из лид-формы: почему не берут трубку",
-  "summary": "Человек оставил заявку в форме Instagram и не берёт трубку. Разбираю 5 причин недозвона и порядок связи на 48 часов, который возвращает часть заявок.",
-  "cover": "/images/articles/nedozvon-po-zayavke-lid-forma.jpg"
  }
 ]
