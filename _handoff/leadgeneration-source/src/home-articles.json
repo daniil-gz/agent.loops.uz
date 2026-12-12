@@ -1,5 +1,12 @@
 [
  {
+  "slug": "faza-obucheniya-meta",
+  "category": "META ADS · АЛГОРИТМ",
+  "title": "Этап обучения в Meta: сколько ждать и что нельзя трогать",
+  "summary": "Кампания в Ads Manager «на обучении»? Сколько это длится, какие правки запускают обучение заново и что делать, если статус «Обучение ограничено».",
+  "cover": "/images/articles/faza-obucheniya-meta.jpg"
+ },
+ {
   "slug": "reklama-bez-semki",
   "category": "РЕКЛАМА · КРЕАТИВЫ",
   "title": "Реклама без съёмки: можно ли запускать таргет без видео",
@@ -33,12 +40,5 @@
   "title": "Нужно ли оформлять Instagram перед запуском таргета",
   "summary": "Идеальная лента для таргета не нужна. Нужен минимум: понятное описание, контакты, 6–9 постов о товаре или услуге, цены или «от» и быстрый ответ в сообщениях.",
   "cover": "/images/articles/oformlenie-instagram-pered-targetom.jpg"
- },
- {
-  "slug": "nuzhen-li-sajt-biznesu",
-  "category": "РЕКЛАМА · САЙТ ИЛИ СОЦСЕТИ",
-  "title": "Нужен ли бизнесу сайт, если есть Instagram и Telegram",
-  "summary": "Для первых заявок из рекламы сайт не обязателен: хватит переписки и лид-формы. Сайт нужен, когда вас ищут в Google и ChatGPT или решение принимают несколько человек.",
-  "cover": "/images/articles/nuzhen-li-sajt-biznesu.jpg"
  }
 ]
