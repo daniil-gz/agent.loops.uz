@@ -18,6 +18,16 @@ def russian_date(value):
  d=date.fromisoformat(value)
  months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря']
  return f'{d.day} {months[d.month-1]} {d.year}'
+# FAQPage для статей: раздел «Частые вопросы…», абзац «Вопрос? Ответ». Только видимый текст (13.12.2026).
+def article_faq(a):
+ url=BASE+'/articles/'+a['slug']+'/';qa=[]
+ for s in a['sections']:
+  if not s['title'].startswith('Частые вопросы'):continue
+  for p in s.get('paragraphs',[]):
+   if '? ' not in p:continue
+   q,ans=p.split('? ',1);clean=lambda t:re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',t).replace('**','').strip()
+   qa.append((clean(q)+'?',clean(ans)))
+ return [{'@type':'FAQPage','@id':url+'#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':x}} for q,x in qa]}] if qa else []
 def shell(path,title,desc,body,kind='WebPage',extra=None,modified=DATE,published=None,image=None,image_alt=None):
  img=BASE+image if image else PHOTO
  url=BASE+path;graph=[{'@type':kind,'@id':url+'#page','url':url,'name':title,'headline':title,'description':desc,'inLanguage':'ru',**({'datePublished':published} if published else {}),'dateModified':modified,'author':{'@type':'Person','@id':BASE+'/#daniil','name':'Даниил Газизов','url':BASE+'/about/'},'publisher':{'@type':'Organization','@id':BASE+'/#organization','name':'Loops','url':BASE+'/'},'mainEntityOfPage':url,**({'image':img} if kind=='Article' else {})},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':u} for i,(n,u) in enumerate([('Главная',BASE+'/')]+([('Материалы',BASE+'/articles/')] if path.startswith('/articles/') and path!='/articles/' else [])+[(title,url)],1)]}]
@@ -92,7 +102,7 @@ for a in articles:
   if i==1 or (i==mid and i<len(a['sections'])):body+=inline_cta(a.get('ctaLead',''))
  if a['sources']:body+='<section><h2>Официальные источники</h2><ul>'+''.join(f'<li><a href="{e(x["url"])}" rel="noopener">{e(x["title"])} ↗</a></li>' for x in a['sources'])+'</ul><p>Сведения об инструменте сверены при обновлении материала. Доступность и условия могут меняться.</p></section>'
  c=next(x for x in cases if x['id']==a['case']);body+=f'<div class="reading-next"><span class="eyebrow">ОТ МАТЕРИАЛА К ПРАКТИКЕ</span><a href="/{a["service"]}/">{e(links[a["service"]])} ↗</a><a href="/cases/case-{c["id"]}/">Кейс {e(c["client"])}: {e(c["headline"])} ↗</a></div>'+also(a)+'</article></div>'+offer_block.offer(offer_block.SECTOR_CASES.get(a['service'],offer_block.SECTOR_CASES['target']),cases)+cta()
- save('/articles/'+a['slug']+'/',shell('/articles/'+a['slug']+'/',a.get('seoTitle',title),a.get('metaDescription',a['summary']),body,'Article',extra=[video_schema(a['video'],BASE+'/articles/'+a['slug']+'/')] if a.get('video') else None,modified=a['updated'],published=a.get('published'),image=a.get('coverOg'),image_alt=a.get('coverAlt')))
+ save('/articles/'+a['slug']+'/',shell('/articles/'+a['slug']+'/',a.get('seoTitle',title),a.get('metaDescription',a['summary']),body,'Article',extra=([video_schema(a['video'],BASE+'/articles/'+a['slug']+'/')] if a.get('video') else [])+article_faq(a) or None,modified=a['updated'],published=a.get('published'),image=a.get('coverOg'),image_alt=a.get('coverAlt')))
 body='<section class="wrap editorial-hero"><span class="eyebrow">ПРАКТИКА LOOPS</span><h1>Разобраться.<br><em>И сделать лучше.</em></h1><p class="editorial-lead">Материалы о рекламе, квалификации заявок и продажах. С понятными определениями, примерами и следующими шагами.</p></section><section class="wrap editorial-list">'+cards([a for a in articles if a.get('group')!='tools'])+'</section>'+(lambda tools:f'<section class="wrap editorial-list"><h2 class="list-heading">Инструменты и развитие команды.</h2>{cards(tools)}</section>' if tools else '')([a for a in articles if a.get('group')=='tools'])+offer_block.offer(offer_block.SECTOR_CASES['target'],cases)+cta()
 save('/articles/',shell('/articles/','Материалы о маркетинге, B2B-лидогенерации и аналитике','Практические материалы Loops: квалификация заявок, стоимость лида, CRM, маркетинг клиник и применение ИИ.',body,'CollectionPage',modified=max(a['updated'] for a in articles)))
 # Static searchable case catalog; ordinary click opens a dialog before the full story.
