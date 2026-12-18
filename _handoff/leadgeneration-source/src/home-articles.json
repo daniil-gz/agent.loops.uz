@@ -1,5 +1,19 @@
 [
  {
+  "slug": "reklama-kliniki-po-sezonam",
+  "category": "РЕКЛАМА · КЛИНИКИ",
+  "title": "Календарь рекламы клиники на год: что запускать по сезонам",
+  "summary": "Какие поводы для рекламы клиники и стоматологии запускать зимой, весной, летом и осенью, что работает весь год и почему дешёвые переписки ещё не пациенты.",
+  "cover": "/images/articles/reklama-kliniki-po-sezonam.jpg"
+ },
+ {
+  "slug": "limit-reklamnyh-akkauntov-portfolio",
+  "category": "META ADS · БЛОКИРОВКИ",
+  "title": "Лимит рекламных аккаунтов в бизнес-портфолио Meta: что делать",
+  "summary": "Meta не даёт создать ещё один рекламный аккаунт? Разбираю, сколько аккаунтов можно иметь, где увидеть свой лимит, почему он не растёт и что делать.",
+  "cover": "/images/articles/limit-reklamnyh-akkauntov-portfolio.jpg"
+ },
+ {
   "slug": "akkaunt-otklyuchen-iz-za-platezha",
   "category": "META ADS · БЛОКИРОВКИ",
   "title": "Рекламный аккаунт отключён из-за платежа: что делать",
@@ -26,19 +40,5 @@
   "title": "Заблокировали бизнес-портфолио Meta: что делать",
   "summary": "Meta ограничила бизнес-портфолио (бывший Business Manager), и реклама не запускается? Где увидеть причину, как запросить проверку и чего не делать.",
   "cover": "/images/articles/blokirovka-biznes-portfolio-meta.jpg"
- },
- {
-  "slug": "garantii-podryadchika-po-reklame",
-  "category": "РЕКЛАМА · ПОДРЯДЧИК",
-  "title": "Что подрядчик по рекламе может гарантировать в договоре, а что нет",
-  "summary": "Подрядчик по рекламе может гарантировать объём и качество работы, отчёт и ваш доступ к кабинету. Число заявок и продажи гарантировать честно нельзя. Как проверить договор до оплаты.",
-  "cover": "/images/articles/garantii-podryadchika-po-reklame.jpg"
- },
- {
-  "slug": "faza-obucheniya-meta",
-  "category": "META ADS · АЛГОРИТМ",
-  "title": "Этап обучения в Meta: сколько ждать и что нельзя трогать",
-  "summary": "Кампания в Ads Manager «на обучении»? Сколько это длится, какие правки запускают обучение заново и что делать, если статус «Обучение ограничено».",
-  "cover": "/images/articles/faza-obucheniya-meta.jpg"
  }
 ]
