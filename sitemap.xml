@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://loops.uz/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://loops.uz/images/daniil-gazizov.jpg</image:loc></image:image></url>
-  <url><loc>https://loops.uz/about/</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://loops.uz/images/daniil-gazizov.jpg</image:loc></image:image></url>
+  <url><loc>https://loops.uz/about/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://loops.uz/images/daniil-gazizov.jpg</image:loc></image:image></url>
   <url><loc>https://loops.uz/abroad/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://loops.uz/agency/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://loops.uz/ai-bot/</loc><lastmod>2026-12-18</lastmod></url>
@@ -109,6 +109,7 @@
   <url><loc>https://loops.uz/cases/case-ilvi/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://loops.uz/cases/case-izzy/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://loops.uz/cases/case-nwl/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://loops.uz/cases/case-prazdniki/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://loops.uz/cases/case-printexpress/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://loops.uz/cases/case-printuz/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://loops.uz/cases/case-restokids/</loc><lastmod>2026-10-26</lastmod></url>
