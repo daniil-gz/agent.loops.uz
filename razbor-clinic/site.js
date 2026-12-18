@@ -1,6 +1,5 @@
-/* /razbor-clinic/ (копия /razbor/site.js, своя форма) — поток заявок (canvas), появление блоков, закреплённая кнопка, форма.
-   Событие Lead: браузер (fbq, eventID) + сервер (CAPI с тем же event_id) — Meta убирает дубль.
-   Плюс цели Метрики и DataFast. */
+/* /razbor-clinic/ — счётчики, появление блоков, кардиограмма, анкета клиники.
+   Lead: браузер (fbq, eventID) + сервер (CAPI с тем же event_id); бюджет до $500 — заявки нет. */
 (function () {
   var cfg = window.RAZBOR || {};
   var PIXEL = cfg.pixelId || '';
@@ -28,121 +27,23 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var top = document.querySelector('.top');
-    var dock = document.getElementById('dock');
-    var hero = document.querySelector('.hero .btn-main');
-    var formSec = document.getElementById('form');
-
-    /* ---------- Шапка и закреплённая кнопка ---------- */
+    var dock = document.getElementById('dock'), hero = document.querySelector('.hero .btn'), formSec = document.getElementById('form');
     var heroOut = false, formIn = false;
-    function dockState() { if (dock) dock.classList.toggle('show', heroOut && !formIn); }
-    window.addEventListener('scroll', function () { top.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+    function dockState() { if (dock) dock.classList.toggle('show', heroOut && !formIn && scrollY > 500); }
+    document.addEventListener('click', function (e) { var a = e.target.closest('[data-cta]'); if (a) goal('razbor_cta', { place: a.getAttribute('data-cta'), form: 'clinic' }); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; dockState(); }).observe(hero);
       new IntersectionObserver(function (e) { formIn = e[0].isIntersecting; dockState(); }, { rootMargin: '0px 0px -20% 0px' }).observe(formSec);
-    }
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('[data-cta]');
-      if (a) goal('razbor_cta', { place: a.getAttribute('data-cta') });
-    });
-
-    /* ---------- Появление блоков ---------- */
-    var rv = document.querySelectorAll('.path h2, .path .lead, .step, .get-grid > *, .who-grid > *, .loop h2, .loop .lead, .lp, .cases h2, .cases .lead, .inds, .offer h2, .plan, .form-grid > *, .faq h2');
-    if ('IntersectionObserver' in window && !reduce) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      rv.forEach(function (el, i) { el.classList.add('reveal'); if (!el.classList.contains('lp')) el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
-    } else {
-      document.documentElement.classList.add('no-io');
-    }
-
-    /* ---------- Поток заявок ---------- */
-    flow();
-
-    /* ---------- Форма ---------- */
+      var pulse = document.querySelector('.pulse');
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { pulse.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(pulse);
+      var rv = document.querySelectorAll('.pulse .wrap > *, .stages li, .case, .exam-card, .doctor, .fit-col, .price, .form-intro, .faq details');
+      if (!reduce) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+        rv.forEach(function (el, i) { el.classList.add('reveal'); el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+      }
+    } else { var pl = document.querySelector('.pulse'); if (pl) pl.classList.add('in'); }
     form();
   });
-
-  function flow() {
-    var fig = document.querySelector('.flow');
-    var cv = document.getElementById('flow');
-    if (!fig || !cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d');
-    var stages = [].slice.call(fig.querySelectorAll('.flow-stages li'));
-    var keep = [1, .61, 34 / 61, 12 / 34];          // доля, которая проходит каждый этап
-    var W, H, dpr, X, nodes = [], parts = [], running = false, last = 0, acc = 0;
-    var cs = getComputedStyle(document.documentElement);
-    var C = { paper: '#f7f7f2', leak: (cs.getPropertyValue('--leak') || '#ff4f86').trim(), yellow: (cs.getPropertyValue('--yellow') || '#f2df35').trim(), line: 'rgba(247,247,242,.16)' };
-
-    function layout() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var r = fig.getBoundingClientRect();
-      W = r.width; H = r.height;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var list = fig.querySelector('.flow-stages').getBoundingClientRect();
-      X = list.left - r.left + 22;
-      nodes = stages.map(function (li) { var b = li.querySelector('b').getBoundingClientRect(); return b.top - r.top + b.height / 2; });
-      if (reduce) frame(0);
-    }
-    function spawn() {
-      // этап, на котором заявка уходит (4 = дошла до оплаты)
-      var out = 4;
-      for (var k = 1; k < 4; k++) { if (Math.random() > keep[k]) { out = k; break; } }
-      parts.push({ y: nodes[0] - 60 - Math.random() * 20, x: X + (Math.random() - .5) * 4, vy: 70 + Math.random() * 30, vx: 0, out: out, falling: false, a: 1, r: 2.6 + Math.random() * 1.2 });
-    }
-    function frame(dt) {
-      ctx.clearRect(0, 0, W, H);
-      // труба
-      ctx.strokeStyle = C.line; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(X, 0); ctx.lineTo(X, nodes[3]); ctx.stroke();
-      // узлы
-      nodes.forEach(function (y, i) {
-        ctx.beginPath(); ctx.arc(X, y, i === 3 ? 9 : 7, 0, 7);
-        ctx.fillStyle = i === 3 ? C.yellow : C.paper; ctx.fill();
-        if (i > 0) { ctx.beginPath(); ctx.arc(X, y, 13, 0, 7); ctx.strokeStyle = C.leak; ctx.globalAlpha = .35; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; }
-      });
-      // частицы
-      for (var i = parts.length - 1; i >= 0; i--) {
-        var p = parts[i];
-        if (!p.falling) {
-          p.y += p.vy * dt;
-          var gate = p.out < 4 ? nodes[p.out] : nodes[3];
-          if (p.y >= gate) {
-            if (p.out < 4) { p.falling = true; p.vx = (Math.random() < .5 ? -1 : 1) * (40 + Math.random() * 60); p.vy = -20 - Math.random() * 30; }
-            else { p.done = true; }
-          }
-        } else {
-          p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a -= dt * .9;
-        }
-        if (p.done) { p.r += dt * 18; p.a -= dt * 2.2; }
-        if (p.a <= 0 || p.y > H + 20) { parts.splice(i, 1); continue; }
-        ctx.globalAlpha = Math.max(p.a, 0);
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
-        ctx.fillStyle = p.falling ? C.leak : (p.done ? C.yellow : C.paper);
-        if (p.done) { ctx.strokeStyle = C.yellow; ctx.lineWidth = 1.5; ctx.stroke(); } else ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-    }
-    function loop(t) {
-      if (!running) return;
-      var dt = Math.min((t - (last || t)) / 1000, .05); last = t;
-      acc += dt; while (acc > .16) { spawn(); acc -= .16; }
-      frame(dt);
-      requestAnimationFrame(loop);
-    }
-    layout();
-    window.addEventListener('resize', layout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-    if (reduce) { fig.classList.add('on'); return; }
-    var vis = function (on) {
-      if (on) { fig.classList.add('on'); if (!running) { running = true; last = 0; requestAnimationFrame(loop); } }
-      else running = false;
-    };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis(e[0].isIntersecting); }).observe(fig);
-    else vis(true);
-    document.addEventListener('visibilitychange', function () { vis(!document.hidden && fig.getBoundingClientRect().top < innerHeight); });
-  }
 
   function form() {
     /* Клиники (Даниил 18.12.2026): сначала два вопроса, контакты — последним шагом, без автозаполнения.
@@ -156,6 +57,8 @@
     var all = [q1, q2, f1, nf, f3];
     function show(el) {
       all.forEach(function (x) { x.hidden = x !== el; });
+      var key = el === nf ? 'q2' : (el === f3 ? 'step1' : el.id), hit = false;
+      document.querySelectorAll('.progress li').forEach(function (li) { if (!hit) li.classList.add('on'); else li.classList.remove('on'); if (li.getAttribute('data-p') === key) hit = true; });
       if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
     function start() { if (!started) { started = true; goal('razbor_form_start', { form: 'clinic' }); if (window.fbq && PIXEL) fbq('trackCustom', 'RazborFormStart'); } }
@@ -270,18 +173,4 @@
     });
   }
 
-  /* ---------- Карусель кейсов ---------- */
-  document.addEventListener('DOMContentLoaded', function () {
-    var rail = document.querySelector('.cs-rail');
-    if (!rail) return;
-    document.querySelectorAll('.cs-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var card = rail.querySelector('.cs');
-        var step = card ? card.getBoundingClientRect().width + 14 : 280;
-        rail.scrollBy({ left: step * Number(b.getAttribute('data-dir')), behavior: reduce ? 'auto' : 'smooth' });
-      });
-    });
-    rail.addEventListener('click', function (e) { var a = e.target.closest('.cs'); if (a) goal('razbor_case_open', { id: a.getAttribute('href') }); });
-    document.querySelectorAll('.ind').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) goal('razbor_industry_open'); }); });
-  });
 })();
