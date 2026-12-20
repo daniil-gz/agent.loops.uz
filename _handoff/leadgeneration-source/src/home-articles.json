@@ -1,5 +1,12 @@
 [
  {
+  "slug": "stranica-facebook-ogranichena-dlya-reklamy",
+  "category": "META ADS · БЛОКИРОВКИ",
+  "title": "Страницу Facebook ограничили для рекламы: что делать",
+  "summary": "Meta запретила показывать рекламу от вашей Страницы Facebook? Как понять, что ограничена именно Страница, где увидеть причину и как запросить проверку.",
+  "cover": "/images/articles/stranica-facebook-ogranichena-dlya-reklamy.jpg"
+ },
+ {
   "slug": "reklama-kliniki-po-sezonam",
   "category": "РЕКЛАМА · КЛИНИКИ",
   "title": "Календарь рекламы клиники на год: что запускать по сезонам",
@@ -33,12 +40,5 @@
   "title": "Таргет или блогеры: что даёт заявки, а что — узнаваемость",
   "summary": "Таргет на тёплой аудитории приводит заявки, но не делает бренд известным. Блогеры и контент копят узнаваемость. Когда что нужно и как их совместить.",
   "cover": "/images/articles/target-ili-blogery.jpg"
- },
- {
-  "slug": "blokirovka-biznes-portfolio-meta",
-  "category": "META ADS · БЛОКИРОВКИ",
-  "title": "Заблокировали бизнес-портфолио Meta: что делать",
-  "summary": "Meta ограничила бизнес-портфолио (бывший Business Manager), и реклама не запускается? Где увидеть причину, как запросить проверку и чего не делать.",
-  "cover": "/images/articles/blokirovka-biznes-portfolio-meta.jpg"
  }
 ]
