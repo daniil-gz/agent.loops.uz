@@ -1,5 +1,19 @@
 [
  {
+  "slug": "instagram-ne-mozhet-prodvigat-publikacii",
+  "category": "META ADS · БЛОКИРОВКИ",
+  "title": "Instagram не даёт продвигать публикацию: что делать",
+  "summary": "Кнопка «Продвигать» не работает, серая или выдаёт ошибку? Разбираем 6 частых причин по справке Meta и что делать в каждом случае.",
+  "cover": "/images/articles/instagram-ne-mozhet-prodvigat-publikacii.jpg"
+ },
+ {
+  "slug": "taynyj-pokupatel-proverka-zayavok",
+  "category": "ПРОДАЖИ · ЗАЯВКИ",
+  "title": "Тайный покупатель: как проверить, как отвечают на заявки",
+  "summary": "Как самому проверить, что администраторы и менеджеры отвечают на заявки с рекламы: 4 канала, 10 пунктов оценки и что делать с результатом.",
+  "cover": "/images/articles/taynyj-pokupatel-proverka-zayavok.jpg"
+ },
+ {
   "slug": "stranica-facebook-ogranichena-dlya-reklamy",
   "category": "META ADS · БЛОКИРОВКИ",
   "title": "Страницу Facebook ограничили для рекламы: что делать",
@@ -26,19 +40,5 @@
   "title": "Рекламный аккаунт отключён из-за платежа: что делать",
   "summary": "Meta отключила рекламный аккаунт после неудачного списания или из-за подозрительных платежей? Как отличить одно от другого, погасить долг и вернуть рекламу.",
   "cover": "/images/articles/akkaunt-otklyuchen-iz-za-platezha.jpg"
- },
- {
-  "slug": "ogranichenie-reklamy-na-profile-facebook",
-  "category": "META ADS · БЛОКИРОВКИ",
-  "title": "Ограничили рекламу на личном профиле Facebook: что делать",
-  "summary": "Meta ограничила рекламные функции вашего профиля, и вы не можете запускать рекламу? Где увидеть причину, как запросить проверку и что будет с кабинетами.",
-  "cover": "/images/articles/ogranichenie-reklamy-na-profile-facebook.jpg"
- },
- {
-  "slug": "target-ili-blogery",
-  "category": "РЕКЛАМА · ВЫБОР КАНАЛА",
-  "title": "Таргет или блогеры: что даёт заявки, а что — узнаваемость",
-  "summary": "Таргет на тёплой аудитории приводит заявки, но не делает бренд известным. Блогеры и контент копят узнаваемость. Когда что нужно и как их совместить.",
-  "cover": "/images/articles/target-ili-blogery.jpg"
  }
 ]
