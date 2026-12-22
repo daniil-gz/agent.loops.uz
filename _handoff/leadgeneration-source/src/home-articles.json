@@ -1,5 +1,12 @@
 [
  {
+  "slug": "podtverzhdenie-lichnosti-dlya-reklamy",
+  "category": "META ADS · БЛОКИРОВКИ",
+  "title": "Meta просит подтвердить личность для рекламы: что делать",
+  "summary": "Meta просит документ, чтобы вы могли дальше запускать рекламу? Какие документы подходят, как сделать фото, которое примут, и чего не делать.",
+  "cover": "/images/articles/podtverzhdenie-lichnosti-dlya-reklamy.jpg"
+ },
+ {
   "slug": "instagram-ne-mozhet-prodvigat-publikacii",
   "category": "META ADS · БЛОКИРОВКИ",
   "title": "Instagram не даёт продвигать публикацию: что делать",
@@ -33,12 +40,5 @@
   "title": "Лимит рекламных аккаунтов в бизнес-портфолио Meta: что делать",
   "summary": "Meta не даёт создать ещё один рекламный аккаунт? Разбираю, сколько аккаунтов можно иметь, где увидеть свой лимит, почему он не растёт и что делать.",
   "cover": "/images/articles/limit-reklamnyh-akkauntov-portfolio.jpg"
- },
- {
-  "slug": "akkaunt-otklyuchen-iz-za-platezha",
-  "category": "META ADS · БЛОКИРОВКИ",
-  "title": "Рекламный аккаунт отключён из-за платежа: что делать",
-  "summary": "Meta отключила рекламный аккаунт после неудачного списания или из-за подозрительных платежей? Как отличить одно от другого, погасить долг и вернуть рекламу.",
-  "cover": "/images/articles/akkaunt-otklyuchen-iz-za-platezha.jpg"
  }
 ]
