@@ -133,7 +133,9 @@ print(f'Built {len(articles)} articles, catalog, about, privacy')
 error_body='<section class="wrap editorial-hero"><span class="eyebrow">404 / СТРАНИЦА НЕ НАЙДЕНА</span><h1>Продолжим<br><em>с нужного места.</em></h1><p class="editorial-lead">Возможно, ссылка устарела. На главной собраны услуги и направления, а в каталоге — все опубликованные кейсы.</p><a class="button button-yellow" href="/">На главную ↗</a><a class="text-link" href="/cases.html">Посмотреть кейсы →</a></section>'
 save('/404.html',shell('/404.html','Страница не найдена','Найдите нужное направление или кейс Loops.',error_body).replace('index,follow,max-image-preview:large','noindex,follow'))
 # Landing pages for search scenarios (content/pages.json): agency, audit, abroad. Own FAQ in schema.
-pages=json.loads((R/'content/pages.json').read_text())
+# {cases} в текстах → «25 кейсов»: число само растёт с новым кейсом (24.12.2026).
+CASES_TXT=f'{offer_block.CASE_COUNT} {offer_block.CASES_WORD}'
+pages=json.loads((R/'content/pages.json').read_text().replace('{cases}',CASES_TXT))
 def landing(pg):
  path='/'+pg['slug']+'/'
  def block(sec):
