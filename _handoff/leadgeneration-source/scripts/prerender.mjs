@@ -5,7 +5,7 @@ let shell=await readFile(new URL('index.html',base),'utf8');
 const cssLink=shell.match(/<link[^>]+href="([^"]+\.css)"[^>]*>/g)||[];
 for(const link of cssLink){const href=link.match(/href="([^"]+)"/)[1];const name=href.split('/').pop();const css=(await readFile(new URL('assets/'+name,base),'utf8')).replace(/url\(([^)]+\.woff2)\)/g,'url(/leadgeneration/assets/$1)');shell=shell.replace(link,'<style>'+css+'</style>');}
 shell=shell.replace('</head>','<link rel="preload" href="/leadgeneration/assets/tiktok-sans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/leadgeneration/assets/tiktok-sans-500.woff2" as="font" type="font/woff2" crossorigin></head>');
-const title='Loops — Даниил Газизов: лидогенерация, ИИ-квалификация и продажи в Ташкенте';
+const title='Loops — таргет и лидогенерация в Ташкенте | Даниил Газизов';
 const description='Loops — агентство таргета Даниила Газизова в Ташкенте: реклама в Instagram и Facebook, креативы каждую неделю, отчёт по продажам. 8 млн сум в месяц.';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 // One person card for every page: same photo, profiles and @id (content/person.json).

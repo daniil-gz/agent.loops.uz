@@ -114,7 +114,7 @@ for url, (p, s, d) in docs.items():
 # Facts copied in several sources must agree.
 n = offer_block.CASE_COUNT
 for url, (p, s, d) in docs.items():
-    for m in re.findall(r'(\d+) (?:публичн\w* кейс|ИСТОРИ\w* ИЗ ПРАКТИКИ|кейс\w* Loops:)', s):
+    for m in re.findall(r'(\d+) (?:публичн\w* кейс|ИСТОРИ\w* ИЗ ПРАКТИКИ|кейс\w* Loops:|кейс\w* с (?:названиями|цифрами)|кейс\w*</p>)', s):
         if int(m) != n: errors.append([url, f'case count {m}, published {n}'])
 services = (R / '_handoff/leadgeneration-source/src/services.js').read_text()
 for name, price, _ in offer_block.PRICES:
