@@ -54,8 +54,8 @@ FAQ = [
 SECTOR_CASES = {
     'target': ['dental', 'ilvi', 'biorise'], 'analytics': ['biorise', 'ilvi', 'chery'],
     'clinics': ['biorise', 'dental', 'viamed'], 'b2b': ['ilvi', 'nwl', 'centrismedia'],
-    'manufacturing': ['printuz', 'bts', 'basalt'], 'auto': ['chery', 'blackstar', 'ilvi'],
-    'fitness': ['centrisfit', 'centrisladies', 'dental'], 'horeca': ['restotashkent', 'dolcetta', 'bscafe'],
+    'manufacturing': ['centriscup', 'bts', 'basalt'], 'auto': ['chery', 'blackstar', 'ilvi'],
+    'fitness': ['centrisladies', 'centrisfit', 'dental'], 'horeca': ['restotashkent', 'dolcetta', 'bscafe'],
 }
 
 
