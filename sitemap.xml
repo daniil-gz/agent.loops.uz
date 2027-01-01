@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://loops.uz/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://loops.uz/images/daniil-gazizov.jpg</image:loc></image:image></url>
   <url><loc>https://loops.uz/about/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://loops.uz/images/daniil-gazizov.jpg</image:loc></image:image></url>
-  <url><loc>https://loops.uz/abroad/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://loops.uz/abroad/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://loops.uz/agency/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://loops.uz/analytics/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://loops.uz/articles/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://loops.uz/articles/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://loops.uz/articles/akkaunt-otklyuchen-iz-za-platezha/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://loops.uz/articles/andromeda-algoritm-meta/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://loops.uz/articles/arbitrazh-ili-target/</loc><lastmod>2026-11-16</lastmod></url>
@@ -77,7 +77,7 @@
   <url><loc>https://loops.uz/articles/spam-zayavki-s-reklamy/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://loops.uz/articles/stoimost-lidogeneracii-tashkent/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://loops.uz/articles/stoimost-pacienta-tashkent/</loc><lastmod>2026-09-27</lastmod></url>
-  <url><loc>https://loops.uz/articles/stoimost-targeta-tashkent/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://loops.uz/articles/stoimost-targeta-tashkent/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://loops.uz/articles/stranica-facebook-ogranichena-dlya-reklamy/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://loops.uz/articles/target-ili-blogery/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://loops.uz/articles/target-ili-kontekst-tashkent/</loc><lastmod>2026-11-09</lastmod></url>
@@ -126,7 +126,7 @@
   <url><loc>https://loops.uz/manufacturing/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://loops.uz/marketolog/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://loops.uz/partners/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://loops.uz/prices/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://loops.uz/prices/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://loops.uz/privacy/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://loops.uz/speaker/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://loops.uz/target/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://loops.uz/images/daniil-gazizov.jpg</image:loc></image:image></url>
