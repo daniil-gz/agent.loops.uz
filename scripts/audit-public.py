@@ -96,6 +96,7 @@ for f in R.rglob('*.html'):
     if url_of(f) not in docs and indexable(f.read_text(errors='ignore')):
         errors.append([url_of(f), 'indexable page not in sitemap'])
 
+scripts = set()
 for url, (p, s, d) in docs.items():
     for tag, a in d.tags:
         href = a.get('href') if tag in ('a', 'link') else a.get('src') if tag in ('img', 'script') else None
@@ -107,9 +108,15 @@ for url, (p, s, d) in docs.items():
         if targetpath in SERVER_ONLY: continue
         target = path_file(targetpath)
         if not target.exists(): errors.append([url, 'broken local resource', href]); continue
+        if target.suffix == '.js': scripts.add(target)
         if tag == 'img' and 'alt' not in a: errors.append([url, 'missing alt', href])
         if u.fragment and target.suffix == '.html':
             if unquote(u.fragment) not in Doc(target.read_text()).ids: errors.append([url, 'missing anchor', href])
+
+# Visitors read script texts too: prefilled Telegram message, popup, form. "Free call" is not our offer (Daniil 20.12.2026).
+for f in sorted(scripts):
+    m = re.search(r'бесплатн\w*\s+(?:созвон|разбор|аудит|консультац)\w*', f.read_text(errors='ignore'), re.I)
+    if m: errors.append([str(f.relative_to(R)), 'free offer in script', m.group(0)])
 
 # Facts copied in several sources must agree.
 n = offer_block.CASE_COUNT
