@@ -12,7 +12,7 @@ _arts.sort(key=lambda a:(a.get('published',''),a.get('updated','')),reverse=True
 subprocess.run(['npm','run','build','--prefix',str(SOURCE)],check=True)
 DIST=SOURCE/'dist/client'
 import json
-routes=['', 'target','ai-bot','consulting','analytics',*json.loads((SOURCE/'src/industries.json').read_text())]
+routes=['', 'target','analytics',*json.loads((SOURCE/'src/industries.json').read_text())]
 for route in routes:
  target=ROOT/route/'index.html';target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(DIST/route/'index.html',target)
 for file in (DIST/'assets').iterdir():

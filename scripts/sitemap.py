@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """sitemap.xml from the sources, not from the previous file.
 
-Pages: root, 4 services, industries (industries.json), published cases (cases/_content),
+Pages: root, 2 services, industries (industries.json), published cases (cases/_content),
 articles (content/articles.json), /articles/, /cases.html, /about/, /privacy/.
 lastmod: content date, not build date (16.11.2026): articles and cases — their updated/published;
 pages.json — updated if set; React pages (root, services, industries) — last commit of their sources;
@@ -14,7 +14,7 @@ import json, subprocess, html
 
 R = Path(__file__).resolve().parents[1]
 BASE = 'https://loops.uz'
-SERVICES = ['target', 'ai-bot', 'consulting', 'analytics']
+SERVICES = ['target', 'analytics']
 EXTRA = ['/articles/', '/cases.html', '/about/', '/privacy/']
 PHOTO_PAGES = {'/', '/about/', '/target/'}
 

@@ -75,7 +75,7 @@
   function show() {
     if (done) return;
     done = true; s.shown = true; save(); quiet(7); clearInterval(timer);
-    var text = 'Здравствуйте! Я с сайта loops.uz' + (location.pathname === '/' ? '' : ', страница «' + pageName() + '»') + '. Давайте познакомимся — хочу обсудить задачу на бесплатном созвоне.';
+    var text = 'Здравствуйте! Я с сайта loops.uz' + (location.pathname === '/' ? '' : ', страница «' + pageName() + '»') + '. Давайте познакомимся — хочу обсудить задачу на созвоне.';
     var tg = 'https://t.me/dani_gzv?text=' + encodeURIComponent(text);
     var formHref = document.querySelector('#contact') ? '#contact' : '/#contact';
     var css = document.createElement('style');
@@ -93,7 +93,7 @@
     box.setAttribute('aria-label', 'Давайте познакомимся');
     box.innerHTML = '<button class="lp-x" type="button" aria-label="Закрыть">×</button>'
       + '<div class="lp-head"><img src="/images/daniil-gazizov.jpg" alt="Даниил Газизов" width="48" height="48"><div><div class="lp-eyebrow">Даниил Газизов · Loops</div><h2>Давайте познакомимся?</h2></div></div>'
-      + '<p>Если задача актуальна, предлагаю короткий бесплатный созвон. Посмотрю вашу ситуацию и подскажу, что можно сделать с рекламой и заявками. Ни к чему не обязывает.</p>'
+      + '<p>Если задача актуальна, предлагаю короткий созвон. Расскажу, как мы работаем, сколько это стоит и что можно сделать с вашей рекламой. Ни к чему не обязывает.</p>'
       + '<div class="lp-actions"><a class="lp-tg" href="' + tg + '" target="_blank" rel="noopener">Договориться в Telegram ↗</a>'
       + '<div class="lp-row"><a class="lp-form" href="' + formHref + '">Оставить контакт</a><button type="button" class="lp-later">Не сейчас</button></div></div>';
     document.body.appendChild(box);

@@ -7,17 +7,17 @@ from pathlib import Path
 
 esc = lambda x: html.escape(str(x), quote=True)
 
-TEAM = ('Даниил Газизов — таргетолог и основатель Loops. Он лично отвечает за каждый проект. '
-        'С ним работает команда Loops: таргетологи, креативы, чат-боты и CRM.')
+TEAM = ('Я Даниил Газизов, таргетолог и основатель Loops. Лично отвечаю за каждый проект. '
+        'Со мной работает команда: таргетологи, креативы, аналитика.')
 
+# С 01.01.2027 (Даниил): таргет — 8 млн сум, тариф один; чат-ботов и CRM как услуг нет.
 PRICES = [
-    ('Таргет в Instagram и Facebook', '6 млн сум / месяц', '/target/'),
-    ('Таргет + чат-бот', '12 млн сум / месяц', '/target/'),
-    ('Чат-бот и ИИ-квалификация', '6 млн сум / месяц', '/ai-bot/'),
-    ('Продажи и CRM, быстрый запуск', 'от 24 млн сум', '/consulting/'),
-    ('Продажи и CRM, системные продажи', 'от 32 млн сум', '/consulting/'),
+    ('Таргет в Instagram и Facebook', '8 млн сум / месяц', '/target/'),
     ('Сквозная аналитика', 'по запросу', '/analytics/'),
 ]
+INCLUDED = ['Разбор продукта и расчёт окупаемости до старта', 'Анализ рекламы конкурентов',
+            'Баннеры и тексты, новые каждую неделю', 'Настройка и ежедневное ведение Meta Ads',
+            'Передача заявок и оплат из вашей CRM или таблицы в Meta', 'Отчёт и план каждую неделю']
 
 CASE_COUNT = sum(json.loads(p.read_text()).get('status') == 'published'
                  for p in (Path(__file__).resolve().parents[1] / 'cases/_content').glob('*.json'))
@@ -32,8 +32,8 @@ WHY = [
     ('Проверенные кейсы', f'{CASE_COUNT} публичных {CASES_WORD}: названия клиентов, ниши, сроки и цифры результата.'),
     ('Подтверждение по запросу', 'Цифры любого кейса можно проверить. Подтверждение покажу на созвоне.'),
     ('Отвечает за заявки, а не за клики', 'Главный показатель — стоимость номера телефона и записи клиента.'),
-    ('Ведёт проект лично', 'Я на связи сам. Наша команда делает креативы, чат-ботов и CRM.'),
-    ('Открытые цены', 'Стоимость услуг опубликована на сайте.'),
+    ('Ведёт проект лично', 'Я на связи сам. Кампании, креативы и аналитику делает команда Loops.'),
+    ('Открытая цена', 'Один тариф: 8 млн сум в месяц. Креативы, ежедневное ведение и отчёт каждую неделю внутри.'),
 ]
 
 FAQ = [
@@ -44,19 +44,18 @@ FAQ = [
      'Напишите мне в Telegram и назовите кейс. Я покажу подтверждение цифр на созвоне.'),
     ('Loops — частный таргетолог или агентство?',
      'И то и другое. Я веду проект лично и остаюсь на связи. '
-     'Наша команда делает креативы, чат-ботов, CRM и аналитику. Вы получаете личного специалиста и команду за одну цену.'),
+     'Наша команда делает креативы, кампании и аналитику. Вы получаете личного специалиста и команду за одну цену.'),
     ('Сколько стоит работа с Loops?',
-     'Таргет в Instagram и Facebook — 6 млн сум в месяц. Таргет с чат-ботом — 12 млн сум. '
-     'Чат-бот отдельно — 6 млн сум. Отдел продаж и CRM — от 24 млн сум за месяц, системные продажи за 2 месяца — от 32 млн сум. Сквозная аналитика — по запросу. Рекламный бюджет оплачивается отдельно.'),
+     'Таргет в Instagram и Facebook — 8 млн сум в месяц. Тариф один: креативы, ежедневное ведение и отчёт каждую неделю уже внутри. '
+     'Рекламный бюджет оплачивается отдельно, от $500 в месяц. Сквозная аналитика — по запросу.'),
 ]
 
 # Three cases with the strongest numbers for each service or niche.
 SECTOR_CASES = {
-    'target': ['ilvi', 'biorise', 'chery'], 'ai-bot': ['tak', 'nwl', 'biorise'],
-    'consulting': ['ilvi', 'biorise', 'tak'], 'analytics': ['biorise', 'ilvi', 'chery'],
+    'target': ['dental', 'ilvi', 'biorise'], 'analytics': ['biorise', 'ilvi', 'chery'],
     'clinics': ['biorise', 'dental', 'viamed'], 'b2b': ['ilvi', 'nwl', 'centrismedia'],
-    'manufacturing': ['basalt', 'printuz', 'bts'], 'auto': ['chery', 'blackstar', 'ilvi'],
-    'fitness': ['centrisfit', 'centrisladies', 'dental'], 'horeca': ['dolcetta', 'bscafe', 'restokids'],
+    'manufacturing': ['printuz', 'bts', 'basalt'], 'auto': ['chery', 'blackstar', 'ilvi'],
+    'fitness': ['centrisfit', 'centrisladies', 'dental'], 'horeca': ['restotashkent', 'dolcetta', 'bscafe'],
 }
 
 
@@ -81,9 +80,9 @@ def proof(ids, cases):
 
 def prices():
     rows = ''.join(f'<tr><th scope="row"><a href="{href}">{esc(name)}</a></th><td>{esc(price)}</td></tr>' for name, price, href in PRICES)
-    return ('<div class="table-wrap"><table class="data-table offer-prices"><caption>Цены Loops, 2026 год</caption>'
+    return ('<div class="table-wrap"><table class="data-table offer-prices"><caption>Цены Loops, 2027 год</caption>'
             f'<thead><tr><th scope="col">Услуга</th><th scope="col">Стоимость</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            '<p class="offer-note">Рекламный бюджет и платные сторонние сервисы оплачиваются отдельно.</p>')
+            '<p class="offer-note">В цену таргета входит: ' + esc('; '.join(x[0].lower() + x[1:] if not x.startswith('Meta') else x for x in INCLUDED)) + '. Рекламный бюджет оплачивается отдельно, от $500 в месяц.</p>')
 
 
 def why():
@@ -118,7 +117,7 @@ MENU_LINKS = SITE['menu']
 MENU = ('<details class="site-menu"><summary aria-label="Открыть меню"><span></span></summary>'
         '<nav aria-label="Меню">' + ''.join(f'<a href="{u}">{t}</a>' for u, t in MENU_LINKS) +
         f'<a class="site-menu-cta" href="{SITE["contact"][0]}">{SITE["contact"][1]} ↗</a></nav></details>')
-FOOTER = ('<footer class="wrap site-footer"><a class="wordmark" href="/">loops</a><span>© 2026 Loops · Даниил Газизов · Ташкент</span>'
+FOOTER = ('<footer class="wrap site-footer"><a class="wordmark" href="/">loops</a><span>© 2027 Loops · Даниил Газизов · Ташкент</span>'
           + ''.join(f'<a href="{u}">{t}</a>' for u, t in SITE['footer'])
           + '<nav class="footer-seo" aria-label="Услуги и материалы">'
           + ''.join(f'<a href="{u}">{t}</a>' for u, t in SITE['seo']) + '</nav></footer>')
