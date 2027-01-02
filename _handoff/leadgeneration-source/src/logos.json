@@ -35,6 +35,7 @@
       180,
       50
     ],
+    "compact": [0, 0, 52, 50],
     "filter": "brightness(0)",
     "background": "#ffffff"
   },
@@ -48,6 +49,7 @@
       660,
       214
     ],
+    "compact": [6, 6, 256, 126],
     "filter": "brightness(0)",
     "background": "#ffffff"
   },
