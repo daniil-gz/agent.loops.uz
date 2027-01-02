@@ -20,6 +20,7 @@ def plain(s):
 
 YM = '''<script defer src="/site-events-v2.js"></script>
 <script defer src="/lead-form.js"></script>
+<script defer src="/ui.js"></script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -173,7 +174,7 @@ def build_page(c):
 <html lang="ru">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover" />
 {YM}
 <title>{c['title']}</title>
 <link rel="icon" type="image/png" href="/images/favicon.png" />

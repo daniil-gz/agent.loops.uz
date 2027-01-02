@@ -23,7 +23,7 @@ export function CasePreview({data, onClose}) {
     <div className="preview-metrics"><div><strong>{data.result}</strong><span>{data.unit}</span></div><div><strong>{data.extra}</strong><span>{data.extraLabel}</span></div></div>
     <h3>Задача и подход</h3><p>{data.description}</p><h3>Что получилось</h3><p>{data.detail}</p>
     <a className="button button-yellow" href={`/cases/case-${data.id}/`}>Посмотреть полный кейс <ArrowUpRight size={19}/></a>
-    <a className="text-link" href="#contact" onClick={onClose}>Обсудить похожую задачу <ArrowUpRight size={17}/></a>
+    <a className="text-link" href="#contact" onClick={onClose}>Обсудить задачу <ArrowUpRight size={17}/></a>
    </div>
   </div>
  </dialog>,document.body);

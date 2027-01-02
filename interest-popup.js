@@ -94,8 +94,8 @@
     box.innerHTML = '<button class="lp-x" type="button" aria-label="Закрыть">×</button>'
       + '<div class="lp-head"><img src="/images/daniil-gazizov.jpg" alt="Даниил Газизов" width="48" height="48"><div><div class="lp-eyebrow">Даниил Газизов · Loops</div><h2>Давайте познакомимся?</h2></div></div>'
       + '<p>Если задача актуальна, предлагаю короткий созвон. Расскажу, как мы работаем, сколько это стоит и что можно сделать с вашей рекламой. Ни к чему не обязывает.</p>'
-      + '<div class="lp-actions"><a class="lp-tg" href="' + tg + '" target="_blank" rel="noopener">Договориться в Telegram ↗</a>'
-      + '<div class="lp-row"><a class="lp-form" href="' + formHref + '">Оставить контакт</a><button type="button" class="lp-later">Не сейчас</button></div></div>';
+      + '<div class="lp-actions"><a class="lp-tg" href="' + tg + '" target="_blank" rel="noopener">Написать в Telegram <svg class="arr" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>'
+      + '<div class="lp-row"><a class="lp-form" href="' + formHref + '">Обсудить задачу</a><button type="button" class="lp-later">Не сейчас</button></div></div>';
     document.body.appendChild(box);
     requestAnimationFrame(function () { box && box.classList.add('lp-in'); });
     track('popup_shown');

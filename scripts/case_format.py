@@ -131,6 +131,7 @@ def render(data, registry, analytics):
     public_sections = [(key, label) for key, label in zip(SECTION_KEYS, SECTION_LABELS) if key != 'measurement' or key in data]
     toc = ''.join(f'<a href="#{key}"><span>0{i+1}</span>{label}</a>' for i, (key, label) in enumerate(public_sections))
     sections = []
+    before_px = []
     for i, (key, label) in enumerate(public_sections):
         heading = data['workTitle'] if key == 'work' else data[key]['title']
         if key == 'work':
@@ -148,7 +149,29 @@ def render(data, registry, analytics):
                 content += '<dl class="metric-notes">' + ''.join(f'<div><dt>{esc(m["label"])}</dt><dd>{esc(m["definition"])}</dd></div>' for m in data['metrics']) + '</dl>'
         content += ''.join(f'<figure class="evidence"><img src="{esc(e["src"])}" alt="{esc(e["alt"])}" loading="lazy"><figcaption>{esc(e["caption"])}</figcaption></figure>' for e in data.get('evidence', []) if e.get('section', 'results') == key)
         extra = gallery_markup(data.get('gallery')) if key == 'work' else ''
+        # Длинная галерея с перепиской: призыв между креативами и диалогами.
+        if 'cg-conversation-head' in extra:
+            extra = extra.replace('<div class="cg-conversation-head"', offer_block.cta_band('Нужны такие заявки?') + '<div class="cg-conversation-head"')
+        elif extra:
+            extra = offer_block.cta_band('Нужны такие заявки?') + extra
+        body_px = 140 + sum(offer_block.text_px(x) for x in (data[key].get('paragraphs', []) if key != 'work' else [s['title'] + ' ' + s['text'] for s in data[key]])) + (110 * len(data[key]) if key == 'work' else 0)
+        body_px += len(re.findall(r'<figure', content + extra)) * 420
+        if key == 'gallery' or extra:
+            body_px += 900
+        before_px.append(body_px)
         sections.append(f'<section class="story-section" id="{key}"><header class="story-heading"><span class="eyebrow">0{i+1} / {label}</span><h2>{esc(heading)}</h2></header><div class="story-body">{content}</div>{extra}</section>')
+    # Блоки призыва между разделами: обязательно после результатов, в остальных местах — по объёму.
+    story, acc = '', 900
+    keys = [k for k, _ in public_sections]
+    for i, (key, html_) in enumerate(zip(keys, sections)):
+        if acc > 1800 and acc + before_px[i] > 2800 and keys[i - 1] != 'results' and not (key == 'results' and before_px[i] < 2200):
+            story += offer_block.cta_band('Есть похожая задача?')
+            acc = 0
+        story += html_
+        acc += before_px[i]
+        if key == 'results':
+            story += offer_block.cta_band('Хотите такой результат у себя?')
+            acc = 0
     related = ''.join(f'<a href="/cases/case-{c["id"]}/"><span class="eyebrow">{esc(c["cat"])}</span><h3>{esc(c["client"])}</h3><span class="related-bottom">Открыть кейс <span aria-hidden="true">↗</span></span></a>' for rid in data.get('related', []) for c in registry if c['id'] == rid)
     sector_map = {'viamed':'clinics','biorise':'clinics','dental':'clinics','nwl':'b2b','tak':'b2b','ilvi':'b2b','bts':'manufacturing','basalt':'manufacturing','centriscup':'manufacturing','centrisprint':'manufacturing','printuz':'manufacturing','printexpress':'manufacturing','chery':'auto','blackstar':'auto','centrisfit':'fitness','centrisladies':'fitness','feedup':'horeca','bscafe':'horeca','dolcetta':'horeca','restokids':'horeca','gastromarket':'b2b'}
     sector = sector_map.get(cid, 'target')
@@ -161,20 +184,19 @@ def render(data, registry, analytics):
     if data.get('coverBackdrop'):
         cover_image = f'<div class="cover-media" style="--cover-image:url(&quot;{esc(data["cover"])}&quot;)">{cover_image}</div>'
     return f'''<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title><meta name="description" content="{esc(data.get('metaDescription') or data['summary'])}"><link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Loops"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(data.get('metaDescription') or data['summary'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://loops.uz{esc(data['cover'])}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/leadgeneration/assets/favicon.png"><link rel="stylesheet" href="/leadgeneration/assets/fonts-v2.css"><link rel="stylesheet" href="/cases/format-v2.css"><link rel="stylesheet" href="/lead-form.css">{'<link rel="stylesheet" href="/cases/gallery.css"><script src="/cases/gallery.js" defer></script>' if data.get('gallery') else ''}
+<link rel="icon" href="/leadgeneration/assets/favicon.png"><link rel="stylesheet" href="/leadgeneration/assets/fonts-v2.css"><link rel="stylesheet" href="/cases/format-v2.css"><link rel="stylesheet" href="/lead-form.css">{'<link rel="stylesheet" href="/cases/gallery.css"><script src="/cases/gallery.js" defer></script>' if data.get('gallery') else ''}<link rel="stylesheet" href="/ui.css">
 <script type="application/ld+json">{ld}</script>
 {analytics}
 </head><body><a class="skip-link" href="#content">Перейти к кейсу</a>
-<header class="wrap case-header"><a class="wordmark" href="/" aria-label="Loops — на главную">loops</a>{offer_block.NAV}<a class="button" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>{offer_block.MENU}</header>
+<header class="wrap case-header"><a class="wordmark" href="/" aria-label="Loops — на главную">loops</a>{offer_block.NAV}<a class="button" href="#contact">Обсудить задачу{offer_block.ARROW}</a>{offer_block.MENU}</header>
 <main id="content"><section class="wrap case-hero"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cases.html">Кейсы</a><span aria-hidden="true">/</span><span>{esc(data['client'])}</span></nav>
 <div class="hero-grid"><div><span class="eyebrow">КЕЙС LOOPS</span><h1>{esc(case_h1(data))}</h1><p class="case-summary">{esc(data['summary'])}</p><p class="case-dates">{dates}</p></div><figure class="cover" style="--cover-ratio:{data.get('coverRatio', 1)}">{cover_image}<figcaption>За цифрами —<br>своя история.</figcaption></figure></div>
 <div class="metrics" style="--metric-count:{len(data['metrics'])}">{metrics}</div><dl class="case-meta"><div><dt>Бизнес</dt><dd>{esc(data['industry'])}</dd></div><div><dt>География</dt><dd>{esc(data['location'])}</dd></div><div><dt>Инструменты</dt><dd>{esc(' · '.join(data['services']))}</dd></div><div><dt>Период</dt><dd>{esc(data['period'])}</dd></div></dl></section>
-<aside class="wrap case-inline-cta"><p><strong>Похожая задача?</strong> Созвон 40 минут, без обязательств: обсудим вашу задачу, цену и план.</p><div class="case-inline-actions"><a class="button" href="https://t.me/dani_gzv">Обсудить в Telegram ↗</a><a href="#contact">Оставить заявку →</a></div></aside>
-<div class="wrap story-layout"><aside><nav class="toc" aria-label="Содержание кейса"><span class="eyebrow">ВНУТРИ ИСТОРИИ</span>{toc}</nav></aside><article>{''.join(sections)}</article></div>
-{offer_html}<section class="wrap case-cta lead-block" id="contact"><div><span class="eyebrow">ЕСТЬ ПОХОЖАЯ ЗАДАЧА?</span><div class="case-cta-copy"><h2>Разберём ваш<br><span>путь к продаже.</span></h2><p>Посмотрим, что происходит от первого обращения до работы менеджера.</p></div><a class="lead-alt" href="https://t.me/dani_gzv">Или написать в Telegram ↗</a></div><div data-lead-form><p class="lf-fallback"><a href="https://t.me/dani_gzv">Написать мне в Telegram ↗</a></p></div></section>
+{offer_block.cta_band('Похожая задача?', cls='wrap ')}
+<div class="wrap story-layout"><aside><details class="toc-fold"><summary>На странице · {len(public_sections)} {offer_block.plural(len(public_sections), "раздел", "раздела", "разделов")}</summary><nav class="toc" aria-label="Содержание кейса"><span class="eyebrow">ВНУТРИ ИСТОРИИ</span>{toc}</nav></details><script>matchMedia('(min-width:761px)').matches&&(document.currentScript.previousElementSibling.open=true)</script></aside><article>{story}</article></div>
+{offer_html}<section class="wrap case-cta lead-block" id="contact"><div><span class="eyebrow">ЕСТЬ ПОХОЖАЯ ЗАДАЧА?</span><div class="case-cta-copy"><h2>Разберём ваш<br><span>путь к продаже.</span></h2><p>Посмотрим, что происходит от первого обращения до работы менеджера.</p></div><a class="lead-alt" href="https://t.me/dani_gzv">Написать в Telegram <svg class="arr" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div><div data-lead-form><p class="lf-fallback"><a href="https://t.me/dani_gzv">Написать в Telegram <svg class="arr" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></p></div></section>
 {service_link}<section class="wrap related"><div class="section-heading"><h2>Другие истории.</h2><a href="/cases.html">Все кейсы ↗</a></div><div class="related-grid">{related}</div></section></main>
-<a class="mobile-contact" href="https://t.me/dani_gzv">Обсудить задачу в Telegram ↗</a>
 {offer_block.FOOTER}</body></html>'''

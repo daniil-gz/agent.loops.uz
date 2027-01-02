@@ -48,7 +48,7 @@
   function doneHtml(noTg) {
     if (noTg) return '<div class="lf-state" role="status"><h3>Заявка у меня.</h3>' +
       '<p>Ваш номер не нашёлся в Telegram, поэтому свяжусь по телефону. Удобнее Telegram — напишите мне сами.</p>' +
-      '<a class="lf-submit" href="' + TG + '" target="_blank" rel="noopener">Написать в Telegram ↗</a></div>';
+      '<a class="lf-submit" href="' + TG + '" target="_blank" rel="noopener">Написать в Telegram <svg class="arr" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>';
     return '<div class="lf-state" role="status"><h3>Заявка у меня.</h3>' +
       '<p>Уже пишу вам в Telegram — проверьте сообщения.</p></div>';
   }
@@ -57,7 +57,7 @@
     return '<div class="lf-state" role="status"><h3>Не получилось отправить.</h3>' +
       '<p>Текст заявки готов. Отправьте его мне в Telegram — это одна кнопка.</p>' +
       '<pre>' + esc(text) + '</pre>' +
-      '<a class="lf-submit" href="' + TG + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Открыть Telegram ↗</a>' +
+      '<a class="lf-submit" href="' + TG + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Открыть Telegram <svg class="arr" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>' +
       '<button class="lf-again" type="button">Изменить заявку</button></div>';
   }
 

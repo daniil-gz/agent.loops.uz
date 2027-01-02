@@ -59,6 +59,31 @@ SECTOR_CASES = {
 }
 
 
+# Кнопки и блок призыва — одни на весь сайт (тот же вид рисует CtaBand.jsx).
+TG = 'https://t.me/dani_gzv'
+CTA_NOTE = 'Созвон 40 минут, без обязательств. Отвечаю сам.'
+# Та же стрелка, что в React (Phosphor ArrowUpRight): один вид кнопок на всех шаблонах.
+ARROW = ' <svg class="arr" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>'
+
+
+def ask(href='#contact', extra=''):
+    return f'<a class="button button-yellow" href="{href}"{extra}>Обсудить задачу{ARROW}</a>'
+
+
+def cta_note():
+    return f'<p class="cta-note">{CTA_NOTE}</p>'
+
+
+def cta_band(title, tg=TG, cls=''):
+    return (f'<aside class="{cls}cta-band"><p class="cta-band-title">{esc(title)}</p>{cta_note()}<div class="cta-actions">{ask()}'
+            f'<a class="button button-outline" href="{tg}">Написать в Telegram{ARROW}</a></div></aside>')
+
+
+# Высота текста на телефоне (грубо): нужна, чтобы призыв стоял не реже чем раз в ~3000 px.
+def text_px(text, per_line=34, line=27):
+    return (len(str(text)) // per_line + 1) * line + 18
+
+
 def load_cases():
     root = Path(__file__).resolve().parents[1]
     cases = (json.loads(p.read_text()) for p in sorted((root / 'cases/_content').glob('*.json')))
@@ -93,9 +118,9 @@ def why():
 def offer(ids, cases, heading='Результаты и цены.', faq=True):
     """Proof cases, price table and who runs the project, as one closing section."""
     return (f'<section class="wrap offer" aria-label="Кейсы и цены Loops"><span class="eyebrow">КЕЙСЫ С ЦИФРАМИ · ЦЕНЫ · КОМАНДА</span>'
-            f'<h2>{esc(heading)}</h2>{proof(ids, cases)}{why()}<div class="offer-grid">{prices()}'
+            f'<h2>{esc(heading)}</h2>{proof(ids, cases)}{cta_band("Похожая задача?")}{why()}<div class="offer-grid">{prices()}'
             f'<div class="offer-team"><h3>Кто ведёт проект</h3><p>{esc(TEAM)}</p>'
-            '<a class="button button-yellow" href="https://t.me/dani_gzv">Написать мне ↗</a></div></div>'
+            f'{ask()}</div></div>'
             f'{faq_html() if faq else ""}</section>')
 
 
